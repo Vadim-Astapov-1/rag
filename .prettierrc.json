@@ -1,0 +1,23 @@
+{
+  "semi": true,
+  "useTabs": false,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "quoteProps": "as-needed",
+  "printWidth": 120,
+  "jsxSingleQuote": true,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "always",
+  "singleAttributePerLine": false,
+  "endOfLine": "crlf",
+  "overrides": [
+    {
+      "files": "*.sh",
+      "options": {
+        "endOfLine": "lf"
+      }
+    }
+  ]
+}

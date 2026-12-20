@@ -1,0 +1,21 @@
+include:
+  - ./infra/vllm/compose.yaml
+  - ./infra/embeddings/compose.yaml
+  - ./infra/tools/compose.yaml
+
+networks:
+  external_network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.1.0/24
+          gateway: 172.20.1.1
+  internal_network:
+    driver: bridge
+    internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.21.1.0/24
+          gateway: 172.21.1.1

@@ -1,0 +1,48 @@
+services:
+  vllm: 
+    image: vllm/vllm-openai:latest
+    expose:
+      - 8000
+    container_name: vllm
+    hostname: vllm
+    ipc: host
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 300s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: 
+      - --model 
+      - /model
+      # Имя модели
+      - --served-model-name
+      - qwen3
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.9"
+      - --max-model-len
+      - "8192"
+      # Отделяет рассуждения модели от итогового ответа
+      - --reasoning-parser
+      - qwen3
+      # Повторно использует кеш для одинаковых префиксов запросов
+      - --enable-prefix-caching
+    volumes:
+      - ../models/Qwen3-8B-FP8:/model:ro
+    networks:
+      - internal_network
+
+volumes:
+  huggingface-cache:

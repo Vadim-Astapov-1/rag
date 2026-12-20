@@ -1,0 +1,4 @@
+include:
+  - path:
+      - ./infra/nginx/compose.yaml
+      - ./infra/nginx/compose.prod.yaml

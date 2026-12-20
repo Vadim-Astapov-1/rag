@@ -1,0 +1,31 @@
+services:
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10
+    expose:
+      - 80
+    container_name: embeddings
+    hostname: embeddings
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    restart: unless-stopped
+    command:
+      - --model-id
+      - /model
+      # --pooling - Определяет, каким образом из векторов отдельных токенов формируется один итоговый вектор всего текста:
+      # cls - Использует вектор специального начального токена CLS
+      # mean - 	Вычисляет среднее значение векторов токенов
+      # last-token - 	Использует вектор последнего токена
+      # Для BGE-M3 правильный метод — cls.
+      - --pooling
+      - cls
+    volumes:
+     - ../models/bge-m3:/model:ro
+    networks:
+      - internal_network
+
+volumes:
+  embeddings-cache:
